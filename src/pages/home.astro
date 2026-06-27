@@ -1,0 +1,141 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import CollectionCard from "../components/CollectionCard.astro";
+---
+
+<MainLayout
+  title="NIKIEL"
+  description="Fashion Portfolio"
+>
+
+<main class="home">
+
+    <section class="snap">
+
+        <CollectionCard
+            title="CUBE"
+            image="/images/cube/cover.JPG"
+            href="/cube"
+        />
+
+    </section>
+
+    <section class="snap">
+
+        <CollectionCard
+            title="TOTALCOLOR"
+            image="/images/totalcolor/cover.JPG"
+            href="/totalcolor"
+        />
+
+    </section>
+
+    <section class="contact">
+
+        <h2>CONTACT</h2>
+
+        <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Instagram
+        </a>
+
+        <p>Wrocław</p>
+
+    </section>
+
+</main>
+
+</MainLayout>
+
+<style>
+
+:global(html){
+
+    scroll-snap-type:y mandatory;
+
+}
+
+:global(body){
+
+    overflow-y:scroll;
+
+}
+
+.home{
+
+    background:#000;
+
+}
+
+.snap{
+
+    height:100vh;
+
+    scroll-snap-align:start;
+
+}
+
+.contact{
+
+    height:100vh;
+
+    scroll-snap-align:start;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:28px;
+
+    background:#000;
+
+}
+
+.contact h2{
+
+    font-size:clamp(2.8rem,6vw,5rem);
+
+    font-weight:200;
+
+    letter-spacing:.5rem;
+
+    color:#f2f2f2;
+
+    margin-bottom:40px;
+
+}
+
+.contact a{
+
+    color:#cfcfcf;
+
+    text-decoration:none;
+
+    letter-spacing:.25rem;
+
+    transition:.3s;
+
+}
+
+.contact a:hover{
+
+    color:#fff;
+
+}
+
+.contact p{
+
+    margin-top:50px;
+
+    color:#666;
+
+    letter-spacing:.25rem;
+
+}
+
+</style>

@@ -1,0 +1,24 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Gallery from "../components/Gallery.astro";
+
+const images = [
+  "/images/cube/cube01.JPG",
+  "/images/cube/cube02.JPG",
+  "/images/cube/cube03.JPG",
+  "/images/cube/cube04.JPG",
+];
+---
+
+<MainLayout
+  title="CUBE"
+  description="Cube Collection"
+>
+
+  <Gallery
+    title="CUBE"
+    back="/home"
+    images={images}
+  />
+
+</MainLayout>

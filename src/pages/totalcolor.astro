@@ -1,0 +1,25 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import Gallery from "../components/Gallery.astro";
+
+const images = [
+  "/images/totalcolor/totalcolor01.JPG",
+  "/images/totalcolor/totalcolor02.JPG",
+  "/images/totalcolor/totalcolor03.JPG",
+  "/images/totalcolor/totalcolor04.JPG",
+  "/images/totalcolor/totalcolor05.JPG",
+];
+---
+
+<MainLayout
+  title="TOTALCOLOR"
+  description="Totalcolor Collection"
+>
+
+  <Gallery
+    title="TOTALCOLOR"
+    back="/home"
+    images={images}
+  />
+
+</MainLayout>

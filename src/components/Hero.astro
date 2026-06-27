@@ -1,0 +1,63 @@
+<a class="hero" href="/home">
+
+    <img
+        class="hero__image"
+        src="/images/hero/tlo1.png"
+        alt="Enter NIKIEL"
+    />
+
+</a>
+
+<style>
+
+.hero{
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    width:100%;
+    height:100vh;
+
+    background:#000;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+}
+
+.hero__image{
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+    object-position:center;
+
+    display:block;
+
+    transition:
+        transform 1.2s ease,
+        filter .8s ease;
+
+}
+
+.hero:hover .hero__image{
+
+    transform:scale(1.015);
+
+    filter:brightness(.95);
+
+}
+
+.hero:active .hero__image{
+
+    transform:scale(1.04);
+
+    filter:brightness(.75);
+
+}
+
+</style>

@@ -1,0 +1,156 @@
+---
+interface Props {
+  title: string;
+  images: string[];
+  back: string;
+}
+
+const { title, images, back } = Astro.props;
+---
+
+<a class="logo" href={back}>
+    NIKIEL
+</a>
+
+<main>
+
+    {
+        images.map((image, index) => (
+
+            <section class="photo">
+
+                <img
+                    src={image}
+                    alt={`${title} ${index + 1}`}
+                />
+
+                <div class="title">
+                    {title}
+                </div>
+
+                <div class="counter">
+                    {String(index + 1).padStart(2, "0")} / {String(images.length).padStart(2, "0")}
+                </div>
+
+            </section>
+
+        ))
+    }
+
+</main>
+
+<style>
+
+html{
+
+    scroll-snap-type:y mandatory;
+
+}
+
+body{
+
+    overflow-y:scroll;
+
+    background:#000;
+
+}
+
+.logo{
+
+    position:fixed;
+
+    top:32px;
+    left:40px;
+
+    z-index:100;
+
+    color:#fff;
+
+    font-size:1rem;
+
+    font-weight:300;
+
+    letter-spacing:.45rem;
+
+    text-decoration:none;
+
+    opacity:.75;
+
+    transition:opacity .3s ease;
+
+}
+
+.logo:hover{
+
+    opacity:1;
+
+}
+
+main{
+
+    background:#000;
+
+}
+
+.photo{
+
+    position:relative;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    scroll-snap-align:start;
+
+}
+
+.photo img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:contain;
+    object-position:center;
+
+    background:#000;
+
+}
+
+.title{
+
+    position:absolute;
+
+    left:40px;
+    bottom:32px;
+
+    color:white;
+
+    font-size:1rem;
+
+    letter-spacing:.35rem;
+
+    opacity:.65;
+
+}
+
+.counter{
+
+    position:absolute;
+
+    right:40px;
+    bottom:32px;
+
+    color:white;
+
+    font-size:1rem;
+
+    letter-spacing:.2rem;
+
+    opacity:.65;
+
+}
+
+</style>

@@ -1,0 +1,98 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "NIKIEL",
+  description = "Fashion Designer Portfolio",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="description"
+    content={description}
+  />
+
+  <meta
+    name="theme-color"
+    content="#000000"
+  />
+
+  <title>{title}</title>
+
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="/icons/favicon.svg"
+  />
+
+  <link
+    rel="apple-touch-icon"
+    href="/icons/apple-touch-icon.png"
+  />
+
+</head>
+
+<body>
+
+  <div id="page">
+    <slot />
+  </div>
+
+  <script>
+
+    const page = document.getElementById("page");
+
+    if (page instanceof HTMLElement) {
+
+      page.classList.add("visible");
+
+      document.querySelectorAll("a").forEach((link) => {
+
+        if (!(link instanceof HTMLAnchorElement)) return;
+
+        if (link.target === "_blank") return;
+
+        link.addEventListener("click", (e) => {
+
+          const href = link.getAttribute("href");
+
+          if (!href) return;
+
+          e.preventDefault();
+
+          page.classList.remove("visible");
+
+          setTimeout(() => {
+
+            window.location.href = href;
+
+          }, 300);
+
+        });
+
+      });
+
+    }
+
+  </script>
+
+</body>
+
+</html>
